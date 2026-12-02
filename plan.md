@@ -1,27 +1,22 @@
-# NYC Taxi - Project Plan
+**NYC Taxi – Project Plan**
 
-## 1. المشكلة
+**1. Problem**
+I want to identify the hours of the day and the days of the year with the highest trip density (demand volume), so I can tell the company to put more drivers on the road at those times and fewer at others.
 
-عايز أحدد ساعات اليوم وأيام السنة اللي فيها أعلى كثافة رحلات (حجم طلب) عشان أقدر أقول للشركة تنزل سواقين زيادة في الأوقات دي وتقلل في غيرها.
+**2. Metrics**
+- A heatmap (hour × day of week) showing trip density, to identify the highest-intensity cells.
+- A daily time-series plot of trip counts to find days with sharp drops (e.g., holidays).
 
-## 2. المقياس
+**3. Hypothesis**
+I expect peak hours to be in the morning (7–9 AM) and in the afternoon/evening (4–7 PM), since these are the commute times to and from work.
 
-- heatmap (ساعة × يوم أسبوع) يوضح كثافة الرحلات، وأحدد الخلايا الأعلى.
-- رسم time series يومي لعدد الرحلات عشان نلاقي أيام فيها انخفاض حاد (زي الأعياد).
+**4. Questions I Want to Answer**
+- Why is this the busiest time of the day? Understanding the cause means that even if conditions change, we can predict the best times without re-analyzing the data.
+- Why is this the busiest time of the year? Same reasoning as for the day.
+- Are there hours/days with a sharp drop in the number of trips? Which days see a recurring drop (e.g., Christmas or New Year's)?
 
-## 3. التوقع
-
-أتوقع إن ساعات الذروة هتكون في الصباح (7-9) والعصر/المساء (4-7)، لأن دي أوقات الذهاب والعودة من الشغل.
-
-## 4. أسئلة عايز أجاوب عليها
-
-- ايه السبب إن ده أكتر وقت زحمة في اليوم؟ علشان نعرف السبب بعدين، حتى لو حاجة اتغيرت نعرف نتوقع إيه أفضل وقت من غير ما نعيد تحليل البيانات.
-- ايه السبب إن ده أكتر وقت زحمة في السنة؟ نفس سبب اليوم.
-- هل فيه ساعات/أيام فيها انخفاض حاد في عدد الرحلات؟ وإيه هي الأيام اللي الانخفاض فيها متكرر (زي عيد الميلاد أو رأس السنة)؟
-
-## 5. البيانات
-
-- المصدر: [Kaggle - NYC Taxi Trip Duration](https://www.kaggle.com/c/nyc-taxi-trip-duration/data)
-- `train.csv`: 1,458,644 صف، 11 عمود، فيه `trip_duration`.
-- `test.csv`: 625,134 صف، مفيهوش `trip_duration` (مش هنستخدمه في تحليل الذروة).
-- `sample_submission.csv`: نموذج تسليم فقط.
+**5. Data**
+Source: Kaggle – NYC Taxi Trip Duration
+- `train.csv`: 1,458,644 rows, 11 columns, includes `trip_duration`.
+- `test.csv`: 625,134 rows, does not include `trip_duration` (will not be used in the peak-time analysis).
+- `sample_submission.csv`: submission template only.
